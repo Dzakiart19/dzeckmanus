@@ -1,0 +1,9 @@
+modules = ["python-3.11", "nodejs-18"]
+[userenv]
+
+[userenv.shared]
+API_BASE = "https://api--ngad4kbh.replit.app/v1/agent/completions"
+
+[nix]
+channel = "stable-25_05"
+packages = ["cargo", "libiconv", "libxcrypt", "openssl", "pkg-config", "rustc"]
