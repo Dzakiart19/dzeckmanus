@@ -1,7 +1,10 @@
 from typing import Dict, Any, Optional, List, BinaryIO
 import uuid
 import httpx
-import docker
+try:
+    import docker
+except ImportError:
+    docker = None
 import socket
 import logging
 import asyncio
@@ -10,7 +13,10 @@ from async_lru import alru_cache
 from app.core.config import get_settings
 from app.domain.models.tool_result import ToolResult
 from app.domain.external.sandbox import Sandbox
-from app.infrastructure.external.browser.playwright_browser import PlaywrightBrowser
+try:
+    from app.infrastructure.external.browser.playwright_browser import PlaywrightBrowser
+except ImportError:
+    PlaywrightBrowser = None
 from app.domain.external.browser import Browser
 from app.domain.external.llm import LLM
 
