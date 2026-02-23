@@ -92,7 +92,8 @@ class DockerSandbox(Sandbox):
         container_name = f"{name_prefix}-{str(uuid.uuid4())[:8]}"
         
         try:
-            # Create Docker client
+            if docker is None:
+                raise Exception("Docker is not available in this environment")
             docker_client = docker.from_env()
 
             # Prepare container configuration
@@ -475,9 +476,9 @@ class DockerSandbox(Sandbox):
         try:
             if self.client:
                 await self.client.aclose()
-            if self.container_name:
+            if self._container_name and docker is not None:
                 docker_client = docker.from_env()
-                docker_client.containers.get(self.container_name).remove(force=True)
+                docker_client.containers.get(self._container_name).remove(force=True)
             return True
         except Exception as e:
             logger.error(f"Failed to destroy Docker sandbox: {str(e)}")
@@ -563,6 +564,8 @@ class DockerSandbox(Sandbox):
             ip = await cls._resolve_hostname_to_ip(settings.sandbox_address)
             return DockerSandbox(ip=ip, container_name=id)
 
+        if docker is None:
+            raise Exception("Docker is not available in this environment")
         docker_client = docker.from_env()
         container = docker_client.containers.get(id)
         container.reload()

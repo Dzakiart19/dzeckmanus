@@ -16,6 +16,12 @@ export default defineConfig({
   },
   optimizeDeps: {
     exclude: ['lucide-vue-next'],
+    esbuildOptions: {
+      target: 'esnext',
+    },
+  },
+  build: {
+    target: 'esnext',
   },
   server: {
     host: '0.0.0.0',
